@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Nabung — Dashboard Finansial</title>
+  <meta name="description" content="Dashboard profesional untuk mencatat tabungan, melihat grafik saldo, mengatur target, dan menerima notifikasi." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Nabung<span style="color:var(--accent);">Pro</span></div>
+      <div class="small" style="margin-bottom:12px">Dashboard pribadi — ringkas & aman</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active">Ringkasan</button>
+        <button>Transaksi</button>
+        <button>Target</button>
+        <button>Pengaturan</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <div style="display:flex;gap:12px;align-items:center;flex:1">
+          <input class="search" placeholder="Cari transaksi, catatan, atau tanggal" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel);flex:1" />
+          <div class="controls">
+            <button id="exportBtn" class="icon-btn">Export</button>
+            <button id="resetBtn" class="icon-btn">Reset</button>
+            <button id="themeToggle" class="icon-btn">🌞</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="row">
+        <div class="card metric">
+          <h3>Saldo</h3>
+          <div class="value" id="balance">Rp 0</div>
+          <div class="small">Saldo saat ini berdasarkan transaksi</div>
+        </div>
+
+        <div class="card metric">
+          <h3>Total Setoran</h3>
+          <div class="value" id="totalIn">Rp 0</div>
+          <div class="small">Jumlah setoran keseluruhan</div>
+        </div>
+
+        <div class="card metric">
+          <h3>Total Penarikan</h3>
+          <div class="value" id="totalOut">Rp 0</div>
+          <div class="small">Jumlah penarikan keseluruhan</div>
+        </div>
+      </section>
+
+      <section style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
+        <div class="card chart-card">
+          <h3>Pergerakan Saldo</h3>
+          <div class="chart-wrap"><canvas id="chart" style="width:100%;height:100%"></canvas></div>
+        </div>
+
+        <div class="card">
+          <h3>Atur Target</h3>
+          <div class="goal-input">
+            <input id="goalName" placeholder="Tujuan (mis. Beli Laptop)" style="flex:1"/>
+            <input id="goalAmount" type="number" placeholder="Nominal (Rp)" style="width:130px"/>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button id="saveGoal" class="btn">Simpan Target</button>
+            <button id="clearGoal" class="btn secondary">Hapus Target</button>
+          </div>
+          <div class="progress" style="margin-top:12px"><i id="progressFill"></i></div>
+          <div class="goal-text" id="goalText">Belum ada target.</div>
+        </div>
+      </section>
+
+      <section class="card" style="padding:12px 16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="margin:0">Tambah Transaksi</h3>
+          <div class="small">Masukkan transaksi terbaru</div>
+        </div>
+        <form id="txForm" style="display:grid;grid-template-columns:1fr 140px 120px 140px;gap:10px">
+          <input id="txDate" type="date" />
+          <input id="txAmount" type="number" min="1" placeholder="Jumlah (Rp)" />
+          <select id="txType"><option value="in">Setor</option><option value="out">Tarik</option></select>
+          <input id="txNote" placeholder="Catatan (opsional)" />
+          <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end">
+            <button type="submit" class="btn">Tambah</button>
+            <button type="button" id="showTxList" class="btn secondary">Lihat Daftar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="txSection" style="display:none">
+        <h3 style="margin-top:0">Daftar Transaksi</h3>
+        <table class="tx-table" id="txTable">
+          <thead><tr><th>Tanggal</th><th>Catatan</th><th>Jenis</th><th>Jumlah</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <footer>Data disimpan di browser (localStorage). Jangan lupa backup dengan Export.</footer>
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toasts"></div>
+
+     <script src="app.js"></script>
+  </body>
+</html>
